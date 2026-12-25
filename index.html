@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>G+1 House</title>
+<meta name="claude:search" content="Interactive tour of a two-storey house, like a real-estate showcase site. Open each floor from above, look around 20 numbered rooms in 360 degrees, slide the light from morning to night, or walk inside in 3D. Dark, photographic, full screen.">
+<meta name="description" content="Explore a two-storey house: open each floor from above, look around every room in 360°, and change the light from morning to night.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17120f">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-view="home">
+<main id="stage" aria-label="House view">
+  <div id="scene"></div>
+  <video id="film" muted playsinline preload="auto" hidden></video>
+  <div id="glow"></div>
+  <svg id="faces" aria-hidden="true"></svg>
+  <div id="spots"></div>
+</main>
+<header>
+  <button id="brand" class="plain"><b></b><span></span></button>
+  <nav id="tabs" aria-label="Views"></nav>
+  <button id="book" class="cta">Book a visit</button>
+</header>
+<div id="menu" class="glass" hidden><button id="menub" aria-expanded="false"><span>Choose a floor</span><b></b><i aria-hidden="true"></i></button><div id="menul" hidden></div></div>
+<p id="hint" class="glass">Select a floor on the house</p>
+<a id="card" class="glass" hidden href="#"><img alt=""><span><b></b><small></small></span><i aria-hidden="true">→</i></a>
+<div id="time" class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><input id="t" type="range" min="0" max="100" value="100" aria-label="Time of day"><output id="tl"></output><svg viewBox="0 0 24 24" class="moon" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></div>
+<section id="explore" hidden><h1>Explore the house</h1><div id="cards"></div></section>
+<dialog id="room" aria-labelledby="rn">
+  <div id="look"><canvas tabindex="0" aria-label="360 degree view. Drag, or use the arrow keys, to look around."></canvas>
+    <div id="comp"><svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="18"/><path id="cone" d="M0 0 L-9.5 -15.3 A18 18 0 0 1 9.5 -15.3 Z"/><text y="-9.5">N</text></svg><p><b id="deg">0°</b><small>360° view</small></p></div>
+    <p id="wait">Loading the room</p>
+    <button class="round" id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="round" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    <button class="round side" id="prev" aria-label="Previous room"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="round side" id="next" aria-label="Next room"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <footer><div><small id="rf"></small><h2 id="rn"></h2><p id="rs"></p></div><div class="acts"><button id="sun" class="ghost"></button><a id="walk" class="ghost">Walk from here</a><button class="cta" id="book2">Book a visit</button></div></footer>
+</dialog>
+<dialog id="visit" aria-labelledby="vh"><form method="dialog"><h2 id="vh">Book a visit</h2><p id="vp"></p>
+  <label>Your name<input name="n" autocomplete="name" required></label><div class="two"><label>Date<input name="d" type="date" required></label><label>Time<input name="h" type="time" value="11:00" required></label></div><label>Message (optional)<textarea name="m" rows="2"></textarea></label>
+  <div class="acts"><button type="button" class="ghost" id="vx">Cancel</button><button class="cta" value="go">Send request</button></div></form></dialog>
+<noscript>This page needs JavaScript to show the house.</noscript>
+<script src="config.js"></script><script src="data.js"></script><script type="module" src="app.js"></script>
+</body></html>
