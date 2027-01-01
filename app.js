@@ -1,6 +1,6 @@
 import * as THREE from './walk/three.module.min.js';
 const $ = s => document.querySelector(s), H = window.HOUSE, D = window.HOUSE_DATA, el = (t, c, h = '') => { const e = document.createElement(t); if (c) e.className = c; e.innerHTML = h; return e; };
-const FL = [{ id: 'f0', tab: 'Ground', name: 'Ground floor', sub: 'Living, kitchen, two bedrooms' }, { id: 'f1', tab: 'First', name: 'First floor', sub: 'Lounge, study, two bedrooms' }, { id: 'f2', tab: 'Terrace', name: 'Terrace', sub: 'Pergola and garden' }];
+const FL = [{ id: 'f0', tab: 'Ground', name: 'Ground floor', sub: 'Living, kitchen, two bedrooms' }, { id: 'f1', tab: 'First', name: 'First floor', sub: 'Lounge, study, two bedrooms' }, { id: 'f2', tab: 'Terrace', name: 'Terrace', sub: 'Lounge, bar, swing, fire bowl' }];
 const VIEWS = ['home', 'f0', 'f1', 'f2', 'explore'], calm = matchMedia('(prefers-reduced-motion:reduce)').matches, touch = matchMedia('(hover:none)').matches;
 const portrait = () => innerWidth / innerHeight < .8, stage = $('#stage'), scene = $('#scene'), film = $('#film'), card = $('#card'), spots = $('#spots'), faces = $('#faces');
 let view = 'home', T = 1, busy = false, chosen = -1;
