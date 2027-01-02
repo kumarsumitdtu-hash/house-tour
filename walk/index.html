@@ -60,5 +60,5 @@ button:focus-visible,canvas:focus-visible{outline:3px solid var(--brick);outline
 <script>
 addEventListener('error',e=>{const l=document.getElementById('load');if(l&&!l.hidden){document.getElementById('ltitle').textContent='The 3D view could not start';document.getElementById('ltext').textContent='Try a current version of Chrome, Edge, Safari or Firefox with graphics acceleration turned on.'}},true);addEventListener('unhandledrejection',e=>dispatchEvent(new ErrorEvent('error',{message:String(e.reason)})));
 </script>
-<script type="module" src="main.js"></script>
+<script type="module" src="main.js?v=2"></script>
 </body></html>

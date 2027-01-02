@@ -3,8 +3,8 @@ import * as THREE from './three.module.min.js';
 const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion: reduce)').matches, coarse = matchMedia('(pointer: coarse)').matches;
 const W3 = (x, y, z) => new THREE.Vector3(x, z, y); // plan feet -> three (y up)
 const need = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r; };
-const S = await (await need('data/house.json')).json();
-let bin = await (await need('data/house.bin.gz')).arrayBuffer(); { const b = new Uint8Array(bin, 0, 2); if (b[0] === 0x1f && b[1] === 0x8b) bin = await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }
+const S = await (await need('data/house.json?v=2')).json();
+let bin = await (await need('data/house.bin.gz?v=2')).arrayBuffer(); { const b = new Uint8Array(bin, 0, 2); if (b[0] === 0x1f && b[1] === 0x8b) bin = await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }
 
 const view = $('view'), R = new THREE.WebGLRenderer({ canvas: view, antialias: true, powerPreference: 'high-performance' });
 R.setPixelRatio(Math.min(devicePixelRatio || 1, coarse ? 1.5 : 1.75)); R.toneMapping = THREE.AgXToneMapping;
@@ -12,7 +12,7 @@ const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(68, 1, .12, 9
 
 /* pictures */
 const loader = new THREE.TextureLoader(), waits = [], texs = {};
-function pic(n, o = {}) { if (texs[n]) return texs[n]; const t = texs[n] = new THREE.Texture(); waits.push(loader.loadAsync(`data/${n}.webp`).then(l => { t.image = l.image; t.needsUpdate = true; }));
+function pic(n, o = {}) { if (texs[n]) return texs[n]; const t = texs[n] = new THREE.Texture(); waits.push(loader.loadAsync(`data/${n}.webp?v=2`).then(l => { t.image = l.image; t.needsUpdate = true; }));
   t.colorSpace = o.raw ? THREE.NoColorSpace : THREE.SRGBColorSpace; t.wrapS = t.wrapT = o.edge ? THREE.ClampToEdgeWrapping : o.mir ? THREE.MirroredRepeatWrapping : THREE.RepeatWrapping; t.anisotropy = 8; if (o.raw) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; } return t; }
 const LM = [0, 1, 2].map(i => pic('light' + i, { raw: 1, edge: 1 }));
 
